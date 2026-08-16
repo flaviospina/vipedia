@@ -29,13 +29,25 @@ return [
     // NUNCA coloque esta chave em JavaScript ou em arquivo dentro de public_html.
     // -----------------------------------------------------------------
     'ia' => [
-        'api_key'    => 'sk-ant-SUACHAVEAQUI',
-        'modelo'     => 'claude-opus-5',
-        'max_tokens' => 1200,
+        'api_key' => 'sk-ant-SUACHAVEAQUI',
+        'modelo'  => 'claude-opus-5',
+
+        // ATENÇÃO: este limite cobre o raciocínio interno do modelo MAIS o
+        // texto da resposta. Abaixo de ~1500 a resposta pode sair cortada
+        // no meio. Se vir respostas truncadas, aumente aqui (e confira
+        // logs/php-error.log, onde o corte é registrado).
+        'max_tokens' => 2000,
+
         // low | medium | high | xhigh | max
-        // 'low' é suficiente e mais barato para perguntas sobre a proposta.
-        'effort'     => 'low',
-        'timeout'    => 90,   // segundos
+        // 'low' é suficiente, mais rápido e mais barato para perguntas
+        // sobre documentação. Suba para 'medium' se as respostas ficarem
+        // rasas em perguntas que exigem cruzar vários documentos.
+        'effort' => 'low',
+
+        // Segundos de espera pela API. Deve caber dentro do
+        // max_execution_time do PHP na hospedagem (na HostGator costuma
+        // ser 30s a 120s).
+        'timeout' => 60,
     ],
 
     // -----------------------------------------------------------------

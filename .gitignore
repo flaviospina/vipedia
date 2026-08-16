@@ -1,10 +1,6 @@
 # Segredos — nunca versionar
 app/config.php
 
-# Dependências
-/vendor/
-composer.lock
-
 # Logs
 /logs/
 *.log

@@ -36,16 +36,13 @@ if (!is_dir(VIPEDIA_RAIZ . '/logs')) {
 }
 
 // ---------------------------------------------------------------------
-// Autoload
+// Autoload — só as classes deste projeto. Sem Composer, sem vendor/.
 // ---------------------------------------------------------------------
-$vendor = VIPEDIA_RAIZ . '/vendor/autoload.php';
-if (is_file($vendor)) {
-    require $vendor;
-}
-
 spl_autoload_register(static function (string $classe): void {
-    if (str_contains($classe, '\\')) {
-        return; // classes com namespace vêm do Composer
+    // Aceita apenas nomes simples de classe (letras, números, underscore),
+    // impedindo que qualquer coisa vinda de fora vire caminho de arquivo.
+    if (preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $classe) !== 1) {
+        return;
     }
     $arquivo = VIPEDIA_APP . '/' . $classe . '.php';
     if (is_file($arquivo)) {

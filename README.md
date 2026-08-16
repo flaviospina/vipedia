@@ -1,11 +1,15 @@
-# Vipedia
+# VIPEDia
 
-Página da proposta do Prof. Milreu com assistente de dúvidas por IA, painel
-administrativo e banco de dados. PHP 8.1+ e MySQL, feito para rodar em
-hospedagem compartilhada (HostGator).
+Página da proposta com assistente de dúvidas por IA, painel administrativo e
+banco de dados. PHP 8.1+ e MySQL, feito para rodar em hospedagem compartilhada
+(HostGator).
 
 Substitui a página HTML anterior, que devolvia sempre a mesma resposta porque
 o texto era fixo no próprio arquivo.
+
+**Sem Composer, sem `vendor/`, sem linha de comando.** A comunicação com a API
+da Anthropic é feita direto por cURL (com queda para streams em servidores sem
+a extensão). Instalar é copiar arquivos por FTP e importar um `.sql`.
 
 ---
 
@@ -48,12 +52,12 @@ nos documentos entregues e dizer claramente quando a informação não existe.
 
 ```
 app/                    fora da pasta pública
-  bootstrap.php         inicialização
-  config.example.php    modelo de configuração (copie para config.php)
+  bootstrap.php         inicialização e autoload próprio
+  config.example.php    modelo de configuração (renomeie para config.php)
   Db.php                PDO + configurações chave/valor
   Security.php          CSRF, limites, hash de IP, saneamento
   Kb.php                recuperação de contexto (RAG)
-  AiClient.php          chamada à API da Anthropic
+  AiClient.php          chamada à API da Anthropic via cURL, sem dependências
   Repo.php              perguntas, cache, feedback, leads
   Auth.php              login do painel
 
@@ -66,7 +70,9 @@ public/                 raiz do site
   assets/               CSS e JS
 
 sql/schema.sql          criação das tabelas
-ferramentas/            gerador de hash de senha
+ferramentas/
+  gerar_hash.php        gera o hash de senha do painel
+  verificar.php         diagnóstico da instalação
 docs/                   playbook de gatilhos mentais + modelo para investidores
 DEPLOY-HOSTGATOR.md     instalação passo a passo
 ```
@@ -75,18 +81,22 @@ DEPLOY-HOSTGATOR.md     instalação passo a passo
 
 ## Instalação
 
-Ver **[DEPLOY-HOSTGATOR.md](DEPLOY-HOSTGATOR.md)** — passo a passo completo,
-incluindo o que fazer quando o servidor não tem Composer.
+Ver **[DEPLOY-HOSTGATOR.md](DEPLOY-HOSTGATOR.md)** — passo a passo completo.
 
 Resumo:
 
 1. PHP 8.1+ no MultiPHP Manager
-2. Criar banco e importar `sql/schema.sql`
-3. `composer install` (ou enviar a pasta `vendor/` montada localmente)
-4. Enviar arquivos; `app/` fora de `public_html`
-5. Copiar `app/config.example.php` → `app/config.php` e preencher
+2. Criar banco e importar `sql/schema.sql` pelo phpMyAdmin
+3. Enviar arquivos por FTP; `app/` fora de `public_html`
+4. Renomear `app/config.example.php` → `app/config.php` e preencher
+5. Definir teto de gasto no console da Anthropic
 6. Criar o usuário do painel com `ferramentas/gerar_hash.php`
-7. Alimentar a base de conhecimento pelo painel
+7. Rodar `ferramentas/verificar.php` e apagá-lo em seguida
+8. Alimentar a base de conhecimento pelo painel
+
+**Requisitos do servidor:** PHP 8.1+, `pdo_mysql`, `mbstring`, `json` e
+`openssl`. A extensão `curl` é usada quando existe; sem ela, o sistema recorre
+a `allow_url_fopen`.
 
 ---
 
