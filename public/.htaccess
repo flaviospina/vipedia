@@ -1,0 +1,48 @@
+# =====================================================================
+#  VIPEDIA — configuração do Apache (HostGator)
+#  Este arquivo fica na raiz de public_html/
+# =====================================================================
+
+# --- Página inicial ---------------------------------------------------
+DirectoryIndex index.php index.html
+
+# --- Força HTTPS ------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# --- Não listar diretórios -------------------------------------------
+Options -Indexes
+
+# --- Bloqueia arquivos sensíveis que possam ter sido enviados por engano
+<FilesMatch "(^\.|\.(env|ini|log|sql|md|json|lock|bak|old|sh)$|config\.php$)">
+  Require all denied
+</FilesMatch>
+
+# --- Cabeçalhos de segurança -----------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  # Ajuste a CSP se adicionar fontes/scripts externos.
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'"
+</IfModule>
+
+# --- Cache de estáticos ----------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css               "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml          "access plus 30 days"
+  ExpiresByType image/png              "access plus 30 days"
+  ExpiresByType image/jpeg             "access plus 30 days"
+</IfModule>
+
+# --- Compressão -------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json
+</IfModule>

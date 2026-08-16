@@ -1,0 +1,151 @@
+/* VIPEDIA — painel administrativo (estilo sóbrio, foco em legibilidade) */
+
+:root {
+  --p-tinta:   #1a1f27;
+  --p-suave:   #5b6472;
+  --p-fundo:   #f4f6f8;
+  --p-papel:   #ffffff;
+  --p-borda:   #dde2e9;
+  --p-marca:   #1f4e79;
+  --p-ok:      #1f7a4d;
+  --p-erro:    #a72a2a;
+  --p-alerta:  #9a6b12;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0; background: var(--p-fundo); color: var(--p-tinta);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+}
+
+a { color: var(--p-marca); }
+
+.pnl-container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------------------------------------------------------------- topo */
+.pnl-topo { background: var(--p-papel); border-bottom: 1px solid var(--p-borda); }
+.pnl-topo__linha { display: flex; align-items: center; gap: 24px; height: 62px; flex-wrap: wrap; }
+.pnl-marca { font-size: 1.02rem; }
+.pnl-nav { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
+.pnl-nav a {
+  padding: 7px 13px; border-radius: 7px; text-decoration: none;
+  color: var(--p-suave); font-size: .93rem;
+}
+.pnl-nav a:hover { background: var(--p-fundo); }
+.pnl-nav a.ativo { background: var(--p-marca); color: #fff; }
+.pnl-usuario { display: flex; align-items: center; gap: 14px; font-size: .88rem; color: var(--p-suave); }
+
+.pnl-conteudo { padding: 28px 20px 60px; }
+h1 { font-size: 1.6rem; margin: 0 0 22px; }
+h2 { font-size: 1.14rem; margin: 0 0 12px; }
+h3 { font-size: 1rem; margin: 20px 0 8px; }
+
+/* ---------------------------------------------------------------- blocos */
+.pnl-bloco {
+  background: var(--p-papel); border: 1px solid var(--p-borda);
+  border-radius: 11px; padding: 22px; margin-bottom: 24px;
+}
+
+.pnl-cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.pnl-cartao { background: var(--p-papel); border: 1px solid var(--p-borda); border-radius: 11px; padding: 18px; }
+.pnl-cartao__n { display: block; font-size: 1.85rem; font-weight: 700; color: var(--p-marca); line-height: 1.15; }
+.pnl-cartao__l { display: block; font-size: .8rem; color: var(--p-suave); margin-top: 4px; }
+
+.pnl-ajuda { color: var(--p-suave); font-size: .92rem; }
+.pnl-vazio { color: var(--p-suave); font-style: italic; }
+.pnl-mini { font-size: .82rem; color: var(--p-suave); }
+.pnl-op { font-weight: 400; color: var(--p-suave); font-size: .85rem; }
+.pnl-nowrap { white-space: nowrap; }
+.pnl-lista { padding-left: 1.2rem; }
+.pnl-lista li { margin-bottom: .35rem; }
+.pnl-inativo { opacity: .55; }
+
+.pnl-cit { margin: 0 0 18px; padding: 12px 16px; background: var(--p-fundo); border-left: 3px solid var(--p-marca); border-radius: 0 7px 7px 0; }
+.pnl-resposta { padding: 14px 16px; background: var(--p-fundo); border-radius: 8px; }
+
+/* ---------------------------------------------------------------- tabela */
+.pnl-tabela { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.pnl-tabela th, .pnl-tabela td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--p-borda); vertical-align: top; }
+.pnl-tabela thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--p-suave); }
+.pnl-tabela tbody tr:hover { background: var(--p-fundo); }
+.pnl-tabela--pares th { width: 240px; color: var(--p-suave); font-weight: 600; }
+
+.pnl-tag {
+  display: inline-block; font-size: .74rem; padding: 3px 9px; border-radius: 999px;
+  background: var(--p-fundo); border: 1px solid var(--p-borda); color: var(--p-suave);
+}
+.pnl-tag--ok { background: #e6f4ec; border-color: #b9dfcb; color: var(--p-ok); }
+.pnl-tag--erro { background: #fbeaea; border-color: #eec4c4; color: var(--p-erro); }
+.pnl-tag--sem_contexto { background: #fdf3e0; border-color: #ecd9ae; color: var(--p-alerta); }
+.pnl-tag--recusa { background: #f0eefb; border-color: #d3cdf0; color: #5b4bb5; }
+
+/* ---------------------------------------------------------------- form */
+.pnl-form label { display: block; font-size: .87rem; font-weight: 600; margin: 14px 0 5px; }
+.pnl-form input[type=text], .pnl-form input[type=number],
+.pnl-form input[type=password], .pnl-form textarea, .pnl-form select {
+  width: 100%; padding: 10px 12px; font: inherit;
+  border: 1px solid var(--p-borda); border-radius: 8px; background: var(--p-papel);
+}
+.pnl-form textarea { resize: vertical; font-family: inherit; }
+.pnl-form input:focus, .pnl-form textarea:focus, .pnl-form select:focus {
+  outline: none; border-color: var(--p-marca); box-shadow: 0 0 0 3px rgba(31,78,121,.12);
+}
+.pnl-form__linha { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; margin-top: 6px; }
+.pnl-form__linha > span { flex: 0 1 240px; }
+.pnl-check label { font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.pnl-check input { width: auto; }
+.pnl-form__acoes { margin-top: 20px; display: flex; gap: 10px; align-items: center; }
+
+.pnl-filtro { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.pnl-filtro input, .pnl-filtro select {
+  padding: 9px 12px; font: inherit; border: 1px solid var(--p-borda);
+  border-radius: 8px; background: var(--p-papel);
+}
+.pnl-filtro input[type=search] { min-width: 260px; }
+
+.pnl-inline { display: inline; }
+
+/* ---------------------------------------------------------------- botões */
+.pnl-btn {
+  display: inline-block; padding: 9px 16px; font: inherit; font-size: .89rem;
+  border: 1px solid var(--p-borda); border-radius: 8px; background: var(--p-papel);
+  color: var(--p-tinta); text-decoration: none; cursor: pointer;
+}
+.pnl-btn:hover { border-color: var(--p-marca); color: var(--p-marca); }
+.pnl-btn--principal { background: var(--p-marca); border-color: var(--p-marca); color: #fff; }
+.pnl-btn--principal:hover { background: #17395a; color: #fff; }
+.pnl-btn--min { padding: 5px 11px; font-size: .81rem; }
+.pnl-btn--perigo { color: var(--p-erro); border-color: #eec4c4; }
+.pnl-btn--perigo:hover { background: var(--p-erro); color: #fff; border-color: var(--p-erro); }
+
+/* ---------------------------------------------------------------- avisos */
+.pnl-aviso { padding: 13px 16px; border-radius: 9px; margin-bottom: 20px; font-size: .93rem; }
+.pnl-aviso--ok { background: #e6f4ec; border: 1px solid #b9dfcb; color: #145c39; }
+.pnl-aviso--erro { background: #fbeaea; border: 1px solid #eec4c4; color: var(--p-erro); }
+
+/* ---------------------------------------------------------------- paginação */
+.pnl-paginacao { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 18px; }
+.pnl-paginacao a {
+  padding: 6px 12px; border: 1px solid var(--p-borda); border-radius: 7px;
+  background: var(--p-papel); text-decoration: none; font-size: .86rem;
+}
+.pnl-paginacao a.ativo { background: var(--p-marca); border-color: var(--p-marca); color: #fff; }
+
+/* ---------------------------------------------------------------- login */
+.pnl-login-body { display: grid; place-items: center; min-height: 100vh; }
+.pnl-login {
+  width: 100%; max-width: 380px; background: var(--p-papel);
+  border: 1px solid var(--p-borda); border-radius: 13px; padding: 34px;
+}
+.pnl-login h1 { margin-bottom: 4px; }
+.pnl-login__sub { color: var(--p-suave); font-size: .9rem; margin: 0 0 22px; }
+.pnl-login label { display: block; font-size: .87rem; font-weight: 600; margin: 14px 0 5px; }
+.pnl-login input {
+  width: 100%; padding: 11px 13px; font: inherit;
+  border: 1px solid var(--p-borda); border-radius: 8px;
+}
+.pnl-login input:focus { outline: none; border-color: var(--p-marca); box-shadow: 0 0 0 3px rgba(31,78,121,.12); }
+.pnl-login button { width: 100%; margin-top: 22px; padding: 12px; }
+
+.pnl-rodape { border-top: 1px solid var(--p-borda); padding: 18px 0; color: var(--p-suave); font-size: .84rem; background: var(--p-papel); }

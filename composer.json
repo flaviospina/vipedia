@@ -1,0 +1,18 @@
+{
+    "name": "vipedia/proposta",
+    "description": "Página da proposta com assistente de IA, PHP + MySQL, para hospedagem compartilhada",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "anthropic-ai/sdk": "^0.7",
+        "guzzlehttp/guzzle": "^7.8"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

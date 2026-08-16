@@ -1,0 +1,3 @@
+# Nada deste diretório pode ser acessado pelo navegador.
+# Rede de segurança para o caso de a pasta app/ acabar dentro de public_html.
+Require all denied
